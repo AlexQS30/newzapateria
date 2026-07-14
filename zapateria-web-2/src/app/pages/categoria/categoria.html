@@ -1,0 +1,71 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <div class="container">
+        <a routerLink="/">Inicio</a>
+        <span>/</span>
+        <span>{{ categoryName }}</span>
+    </div>
+</div>
+
+<!-- Contenido de Categoría -->
+<section class="category-section">
+    <div class="container">
+        <div class="category-header">
+            <h1>Calzados: {{ categoryName }}</h1>
+            <p>Descubre nuestra colección completa</p>
+        </div>
+
+        <div class="category-content">
+            <!-- Sidebar Filtros -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3>Filtros</h3>
+                    <div class="filter-group">
+                        <label>Precio Mínimo:</label>
+                        <input type="number" [(ngModel)]="filters.minPrice" (change)="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Precio Máximo:</label>
+                        <input type="number" [(ngModel)]="filters.maxPrice" (change)="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Talla:</label>
+                        <select [(ngModel)]="filters.size" (change)="applyFilters()">
+                            <option value="">Todas</option>
+                            <option value="36">36</option>
+                            <option value="37">37</option>
+                            <option value="38">38</option>
+                            <option value="39">39</option>
+                            <option value="40">40</option>
+                            <option value="41">41</option>
+                            <option value="42">42</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Productos -->
+            <main class="products-section">
+                <div class="products-header">
+                    <div class="view-options">
+                        <button class="view-toggle active"><i class="fas fa-grip"></i></button>
+                        <button class="view-toggle"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card" *ngFor="let product of products">
+                        <div class="product-image">
+                            <img [src]="product.image || 'https://via.placeholder.com/200'" [alt]="product.name" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">{{ product.name }}</h4>
+                            <p class="product-price">S/. {{ product.price }}</p>
+                            <a [routerLink]="['/producto', product.id]" class="btn btn-outline">Ver detalle</a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</section>

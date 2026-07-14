@@ -1,0 +1,31 @@
+<div class="container" style="padding: 40px 20px;" *ngIf="product">
+    <div class="product-detail-grid">
+        <div class="product-image">
+            <img [src]="product.image" [alt]="product.name" style="width: 100%; border-radius: 8px;">
+        </div>
+        <div class="product-info">
+            <h1>{{ product.name }}</h1>
+            <p class="product-price">S/. {{ product.price }}</p>
+            
+            <div class="options">
+                <label>Talla:</label>
+                <select [(ngModel)]="selectedSize">
+                    <option *ngFor="let size of availableSizes" [value]="size">{{ size }}</option>
+                </select>
+
+                <label>Color:</label>
+                <select [(ngModel)]="selectedColor">
+                    <option *ngFor="let color of availableColors" [value]="color">{{ color }}</option>
+                </select>
+
+                <label>Cantidad:</label>
+                <input type="number" [(ngModel)]="selectedQty" min="1">
+            </div>
+
+            <button class="btn btn-primary" (click)="addToCart()">Agregar al Carrito</button>
+        </div>
+    </div>
+</div>
+<div class="container" *ngIf="!product">
+    <p>Cargando producto...</p>
+</div>

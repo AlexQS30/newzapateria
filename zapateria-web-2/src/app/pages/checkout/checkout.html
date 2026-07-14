@@ -1,0 +1,41 @@
+<div class="footstyle-overlay" style="display:flex; justify-content:center; align-items:center; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:2000; padding:20px;">
+    <div class="footstyle-panel" style="background:white; padding:32px; border-radius:24px; width:100%; max-width:500px; max-height:90vh; overflow-y:auto; box-shadow:0 10px 30px rgba(0,0,0,0.2); position: relative;">
+        <!-- Close Button -->
+        <a routerLink="/" style="position: absolute; top: 16px; right: 20px; font-size: 24px; color: #999; text-decoration: none; cursor: pointer;">&times;</a>
+
+        <ng-container *ngIf="!orderPlaced">
+            <h2 style="margin-top:0; font-size:24px; color:#101214;">Finalizar Compra</h2>
+            <p style="color:#666; margin-bottom:24px;">Selecciona tu método de pago preferido.</p>
+
+            <div class="payment-methods" style="display:grid; gap:12px; margin-bottom:28px;">
+                <div *ngFor="let method of paymentMethods" 
+                     (click)="selectedMethod = method.id" 
+                     [style.border-color]="selectedMethod === method.id ? '#101214' : '#e0e0e0'"
+                     [style.background]="selectedMethod === method.id ? '#f9f9f9' : 'white'"
+                     style="display:flex; align-items:center; padding:16px; border:2px solid; border-radius:12px; cursor:pointer; transition:all 0.2s ease; z-index: 2001;">
+                    <i [class]="method.iconClass" style="font-size:20px; margin-right:16px; color:#555;"></i>
+                    <span style="font-weight:600; color:#333;">{{method.name}}</span>
+                </div>
+            </div>
+
+            <button type="button" 
+                    (click)="placeOrder()" 
+                    [disabled]="!selectedMethod || loading"
+                    style="width:100%; padding:14px; background:#101214; color:white; border:none; border-radius:12px; font-weight:700; cursor:pointer;">
+                {{ loading ? 'Procesando...' : 'Pagar ahora' }}
+            </button>
+        </ng-container>
+
+        <ng-container *ngIf="orderPlaced">
+            <div class="success-message" style="text-align:center; padding: 20px 0;">
+                <div style="font-size:48px; color:#2e7d32; margin-bottom:16px;"><i class="fas fa-check-circle"></i></div>
+                <h2 style="margin:0 0 16px;">¡Compra Exitosa!</h2>
+                <div class="instructions" style="background:#f4f4f4; padding:16px; border-radius:12px; margin-bottom:20px; text-align:left;">
+                    <h3 style="margin-top:0; font-size:16px;">Instrucciones de Pago:</h3>
+                    <p style="margin:0; color:#444;">{{instructions}}</p>
+                </div>
+                <a routerLink="/" style="display:inline-block; padding:12px 24px; background:#101214; color:white; border-radius:8px; text-decoration:none;">Volver a la tienda</a>
+            </div>
+        </ng-container>
+    </div>
+</div>
